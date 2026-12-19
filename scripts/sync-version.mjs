@@ -17,24 +17,27 @@ if (manifest.version !== version) {
   writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
 }
 
-const indexPath = path.join(root, 'docs', 'index.html');
-const indexHtml = readFileSync(indexPath, 'utf8');
-const updatedHtml = indexHtml
-  .replace(
-    /(<p class="version-pill">)v[^<\s]+( · Manifest V3 · MIT<\/p>)/,
-    `$1v${version}$2`,
-  )
-  .replace(
-    /(<span>New Tab-Dashboard )v[^<\s]+( · MIT License<\/span>)/,
-    `$1v${version}$2`,
-  );
+const pages = ['index', 'about', 'contact', 'privacy', 'cookies', 'terms'].map(name => `docs/${name}.html`);
+for (const page of pages) {
+  const pagePath = path.join(root, page);
+  const html = readFileSync(pagePath, 'utf8');
+  const updatedHtml = html
+    .replace(
+      /(<p class="version-pill">)v[^<\s]+( · Manifest V3 · MIT<\/p>)/,
+      `$1v${version}$2`,
+    )
+    .replace(
+      /(<span>New Tab-Dashboard )v[^<\s]+( · MIT License<\/span>)/,
+      `$1v${version}$2`,
+    );
 
-if (updatedHtml !== indexHtml) {
-  writeFileSync(indexPath, updatedHtml);
+  if (updatedHtml !== html) {
+    writeFileSync(pagePath, updatedHtml);
+  }
 }
 
 if (process.env.npm_lifecycle_event === 'version') {
-  execFileSync('git', ['add', 'extension/manifest.json', 'docs/index.html'], {
+  execFileSync('git', ['add', 'extension/manifest.json', ...pages], {
     cwd: root,
     stdio: 'inherit',
   });
