@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://assignment-sets.github.io/new-tab-dashboard/sitemap.xml

@@ -1,0 +1,22 @@
+# New Tab-Dashboard
+
+> A calm, local-first Chrome Manifest V3 New Tab extension with tasks, timed reminders, pinned sites, a Markdown scratchpad, pixel clock, and optional Open-Meteo weather.
+
+New Tab-Dashboard (`v1.1.0`) is an open-source, zero-dependency Chrome extension (no build step, no npm runtime dependencies) released under the MIT License. It is installed unpacked in Chrome/Chromium via `chrome://extensions` and keeps personal data locally in `chrome.storage.local` for the current browser profile. For single-request ingestion by LLMs and agents, read [llms-full.txt](https://assignment-sets.github.io/new-tab-dashboard/llms-full.txt).
+
+## Documentation & Pages
+
+- [Home](https://assignment-sets.github.io/new-tab-dashboard/): Project overview, feature highlights, screenshots, and Chrome unpacked installation guide.
+- [Full LLM Context](https://assignment-sets.github.io/new-tab-dashboard/llms-full.txt): Single-file plain-Markdown reference covering architecture, all 6 capabilities, manifest permissions, shortcuts, Markdown syntax, limits, and licensing.
+- [About](https://assignment-sets.github.io/new-tab-dashboard/about.html): Background, design philosophy, and technical overview of New Tab-Dashboard.
+- [Privacy Policy](https://assignment-sets.github.io/new-tab-dashboard/privacy.html): Local-first data handling, Chrome extension storage model, and optional Open-Meteo weather network requests.
+- [Cookie & Local Storage Policy](https://assignment-sets.github.io/new-tab-dashboard/cookies.html): Details on zero tracking cookies and how `chrome.storage.local` stores user data offline.
+- [Terms & License](https://assignment-sets.github.io/new-tab-dashboard/terms.html): MIT License terms and open-source usage conditions.
+- [Contact](https://assignment-sets.github.io/new-tab-dashboard/contact.html): Maintainer contact details and issue reporting channels.
+
+## Optional
+
+- [GitHub Repository](https://github.com/assignment-sets/new-tab-dashboard): Complete extension source code, documentation, and Node.js unit test suite.
+- [GitHub Issues](https://github.com/assignment-sets/new-tab-dashboard/issues): Bug reports, feature requests, and support discussions.
+- [MIT License](https://github.com/assignment-sets/new-tab-dashboard/blob/main/LICENSE): Full MIT License text (Copyright (c) 2026 assignment-sets).
+- [Open-Meteo](https://open-meteo.com/): Third-party weather and geocoding API used by the optional weather widget.

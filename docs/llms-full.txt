@@ -1,0 +1,146 @@
+# New Tab-Dashboard — Full Reference
+
+> A calm, local-first Chrome Manifest V3 New Tab extension with tasks, timed reminders, pinned sites, a Markdown scratchpad, pixel clock, and optional Open-Meteo weather.
+
+- **Website:** https://assignment-sets.github.io/new-tab-dashboard/
+- **Repository:** https://github.com/assignment-sets/new-tab-dashboard
+- **Version:** `1.1.0`
+- **License:** MIT License (`Copyright (c) 2026 assignment-sets`)
+- **Maintainer:** Gourab Mondal (`assignment-sets`)
+- **Contact:** mondalgourab140@gmail.com
+
+---
+
+## Project Overview & Architecture
+
+New Tab-Dashboard replaces Chrome's default New Tab page (`new-tab.html`) and provides a companion toolbar popup (`popup.html`) backed by a Manifest V3 module service worker (`background.js`).
+
+- **Extension Manifest:** Chrome Manifest V3 (`manifest_version: 3`, name: `New Tab`, version: `1.1.0`).
+- **Zero Dependencies:** No build step and zero runtime npm dependencies. Built with native browser APIs, HTML, CSS, and standard ES modules.
+- **Testing:** Includes a 39-test Node.js unit test suite (`npm test`, requires Node.js 20+) covering task, pinned site, scratchpad, weather, and version-sync logic.
+- **Project Structure:**
+  - `extension/` — Chrome extension source, icons, service worker, popup, and New Tab page.
+  - `docs/` — Static documentation and landing site published to GitHub Pages.
+  - `test/` — Node.js unit tests.
+
+---
+
+## Core Capabilities
+
+1. **Pixel Clock & Year Progress**
+   - Displays the current local time, date, and year progress in a compact pixel-styled dashboard header.
+
+2. **Tasks & 360px Toolbar Popup**
+   - Add, edit, complete, and delete tasks directly on the New Tab page or from the compact 360px toolbar popup (`popup.html`) without leaving the active tab.
+   - Switch between active tasks and completed history, or clear all tasks after confirmation.
+
+3. **Timed Reminders & Chime**
+   - Schedule timed reminders on tasks using Chrome's `alarms` API.
+   - Plays an audible chime via an offscreen audio document (`offscreen` permission) and optionally triggers desktop notifications when the user grants the optional `notifications` permission.
+
+4. **Multi-Tab Markdown Scratchpad**
+   - Create, rename, switch between, and delete multiple note tabs.
+   - Saves automatically as you type into local Chrome extension storage.
+   - Supports live preview of simple Markdown-style formatting.
+
+5. **Pinned Sites**
+   - Save frequently visited links with automatic favicon loading (when available).
+   - Reorder pinned sites via drag-and-drop and manage them via right-click or keyboard context menus.
+
+6. **Animated Pixel Weather (Optional)**
+   - Search for a city and display the current temperature with an animated block-art weather icon.
+   - Powered by [Open-Meteo](https://open-meteo.com/) geocoding and forecast APIs; remains inactive unless configured by the user.
+
+---
+
+## Unpacked Chrome / Chromium Installation
+
+New Tab-Dashboard is distributed as an unpacked Chrome extension:
+
+1. **Get the source:** Download and extract the repository ZIP from GitHub, or clone it:
+   ```bash
+   git clone https://github.com/assignment-sets/new-tab-dashboard.git
+   ```
+2. **Open Extensions:** Navigate to `chrome://extensions` in Chrome or a Chromium-based browser.
+3. **Enable Developer Mode:** Toggle **Developer mode** on in the top-right corner.
+4. **Load Unpacked:** Click **Load unpacked** and select the repository's `extension/` folder.
+5. **Confirm & Pin:** Open a new tab and click **Keep it** if Chrome prompts to confirm the New Tab override. Open Chrome's puzzle-piece extensions menu and pin **New Tab** for quick access to the 360px toolbar popup.
+
+Note: While enabled, the extension replaces Chrome's built-in New Tab wallpaper and shortcuts in regular windows.
+
+### Agent-Assisted Install & Update (CLI Agents)
+
+When a local CLI agent (e.g., Claude Code, Codex, Antigravity) sets up or updates New Tab-Dashboard on a user's machine:
+
+1. **Use a persistent directory:** Default to `~/new-tab-dashboard` (ask the user if unsure). Never clone or extract into `/tmp` or any temporary directory, or Chrome will lose the extension after cleanup or reboot.
+2. **Fresh install or update:**
+   - If the folder already contains this repository, update it in place with `git pull` (do not remove or move the folder, so Chrome preserves `chrome.storage.local` data).
+   - Otherwise clone `https://github.com/assignment-sets/new-tab-dashboard.git` into the folder.
+   - If `git` is unavailable, download and extract `https://github.com/assignment-sets/new-tab-dashboard/archive/refs/heads/main.zip`.
+3. **Verify the package:** Confirm `<install-dir>/extension/manifest.json` exists.
+4. **Share the exact path:** Print the full absolute path to `<install-dir>/extension` clearly and copy it to the clipboard when a clipboard tool is available (`wl-copy`, `xclip`, `pbcopy`, or `clip`).
+5. **Do not automate stable Chrome profile edits:** Do **not** kill Chrome, edit Chrome profile files (such as `Preferences` or `Secure Preferences`), or pass `--load-extension` to stable Google Chrome (Chrome 137+ permanently removed `--load-extension` from branded/stable builds; only Chromium and Chrome for Testing still support it).
+6. **Hand off the final manual steps:** Ask the user to complete these steps in the Chrome profile they want to use:
+   - Open `chrome://extensions`
+   - Toggle **Developer mode** ON
+   - Fresh install: click **Load unpacked** and select `<install-dir>/extension`, then open a new tab and click **Keep it** when prompted.
+   - Update: click **Reload** on the existing New Tab extension card to keep all saved data intact.
+
+---
+
+## Manifest Permissions, Privacy & Storage Model
+
+Declared in `extension/manifest.json`:
+
+- **`permissions`:**
+  - `storage` — Stores tasks, reminders, pinned sites, scratchpad notes, and weather preferences locally in `chrome.storage.local` for the current Chrome profile.
+  - `alarms` — Schedules and fires timed task reminders in the background service worker.
+  - `offscreen` — Creates a temporary offscreen document to play the reminder chime audio.
+- **`optional_permissions`:**
+  - `notifications` — Requested only when the user opts in to desktop reminder notifications.
+- **`host_permissions`:**
+  - `https://api.open-meteo.com/*` — Fetches current weather conditions for the user-selected city.
+  - `https://geocoding-api.open-meteo.com/*` — Resolves city search queries to coordinates.
+- **`chrome_url_overrides`:** `newtab` -> `new-tab.html`
+- **`action`:** `default_popup` -> `popup.html`, `default_title` -> `New Tab`
+- **`background`:** `service_worker` -> `background.js` (`type: "module"`)
+
+### Privacy & Offline Behavior
+
+- All tasks, pinned sites, and scratchpad notes remain on-device in `chrome.storage.local` for the current Chrome profile. They work offline and are never transmitted to any developer-controlled server.
+- No analytics, telemetry, or tracking cookies are used.
+- External network requests occur only when using the optional Open-Meteo weather lookup or when the browser requests standard favicons for user-pinned sites.
+- Uninstalling the extension or deleting the Chrome profile removes its stored data; clearing browser cache or browsing history does not.
+
+---
+
+## Keyboard Shortcuts, Markdown Syntax & Validation Limits
+
+### Keyboard Controls
+
+- **Context menus:** Right-click, `Shift+F10`, or the dedicated Context Menu key on pinned sites and supported dashboard controls.
+
+### Scratchpad Markdown Syntax
+
+The scratchpad preview supports lightweight Markdown-style formatting, including:
+- Headings (`#`, `##`, `###`)
+- Bullet lists (`- item` / `* item`)
+- Bold text (`**bold**`)
+- Inline code (`` `code` ``)
+
+### Validation Limits
+
+- **Task text:** Maximum `240` characters per task.
+- **Scratchpad note title:** Maximum `60` characters per note title.
+- **Scratchpad note body:** Maximum `16,000` characters per note.
+- **Timed reminder minimum:** Minimum `30s` (30 seconds) lead time.
+
+---
+
+## License, Maintainer & Contact
+
+- **License:** MIT License — see https://github.com/assignment-sets/new-tab-dashboard/blob/main/LICENSE
+- **Maintainer:** Gourab Mondal (`assignment-sets`)
+- **Email:** mondalgourab140@gmail.com
+- **Issues & Support:** https://github.com/assignment-sets/new-tab-dashboard/issues
+- **Security Policy:** https://assignment-sets.github.io/new-tab-dashboard/.well-known/security.txt
