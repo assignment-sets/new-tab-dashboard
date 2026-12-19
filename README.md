@@ -4,21 +4,24 @@ A calm, personal dashboard that takes over Chrome's New Tab page.
 
 **Live site:** https://assignment-sets.github.io/new-tab-dashboard/
 
-New Tab Dashboard brings the small things you reach for throughout the day into one place: tasks, pinned sites, a scratchpad, a local clock, and optional weather. It runs as a lightweight Chrome extension and keeps your personal data in the current Chrome profile.
+New Tab Dashboard brings the small things you reach for throughout the day into one place: tasks, timed reminders, pinned sites, a scratchpad, a local clock, and optional weather. It runs as a lightweight Chrome extension and keeps your personal data in the current Chrome profile.
 
 ## Screenshots
 
-![New Tab Dashboard preview](docs/assets/newtab-preview.png)
+![New Tab Dashboard preview](showcase/snapshots/dashboard.png)
 
-![Toolbar Popup preview](docs/assets/popup-preview.png)
+![Toolbar Popup preview](showcase/snapshots/popup.png)
+
+![Features overview](showcase/snapshots/features.png)
 
 ## What it includes
 
 - **Tasks** — Add, edit, complete, and delete tasks. Switch between current tasks and completed history, or clear everything after confirmation.
+- **Reminders** — Schedule timed reminders with an audible chime and optional desktop notifications.
 - **Pinned sites** — Save frequently used links, use their favicons when available, drag them into a new order, and manage them from a context menu.
 - **Scratchpad** — Keep multiple notes, rename or delete them, save as you type, and preview simple Markdown-style formatting such as headings, bullets, bold text, and inline code.
-- **Clock and date** — See the current local date and time in a compact dashboard display.
-- **Weather** — Look up a city and see the current temperature and a small block-art weather icon. Weather data comes from [Open-Meteo](https://open-meteo.com/).
+- **Clock and date** — See the current local time, date, day period, year progress, weekday strip, and an offline indicator when disconnected.
+- **Weather** — Look up a city and see the current temperature with an animated block-art weather icon. Weather data comes from [Open-Meteo](https://open-meteo.com/).
 - **Popup access** — Review and manage tasks from the extension toolbar popup without leaving the page you are on.
 - **Keyboard-friendly controls** — Context menus support right-click, `Shift+F10`, and the Context Menu key.
 
@@ -45,7 +48,9 @@ Uninstalling the extension or deleting the Chrome profile removes its saved data
 The project has no build step and no runtime npm dependencies. It uses native browser APIs and ES modules.
 
 ```bash
-npm test
+npm test          # run unit tests (Node.js 20+)
+npm run preview   # preview docs/ locally with custom 404 handling
+npm run sync-version  # sync package.json version to manifest.json and docs/
 ```
 
 Tests require Node.js 20 or later. After changing files in `extension`, reload **New Tab** from `chrome://extensions`, then reopen the popup or a New Tab page.
@@ -54,8 +59,10 @@ Tests require Node.js 20 or later. After changing files in `extension`, reload *
 
 ```text
 extension/   Chrome extension source and assets
-docs/        Static landing page published to GitHub Pages
-test/        Node.js tests for task, pin, scratchpad, and weather logic
+docs/        Static landing page, legal pages, and llms.txt guides (GitHub Pages)
+scripts/     Local preview server and version-sync script
+showcase/    Social posts and dashboard snapshots
+test/        Node.js tests for task, pin, scratchpad, weather, search, and version logic
 ```
 
 ## License
