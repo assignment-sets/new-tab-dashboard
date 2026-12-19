@@ -3,21 +3,61 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; base-uri 'self'; form-action 'self';">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#ffffff">
     <title>New Tab-Dashboard: Local Chrome Extension</title>
     <meta name="description" content="Tasks, reminders, pinned sites, notes, and pixel weather in one local Chrome new tab extension.">
+    <link rel="canonical" href="https://assignment-sets.github.io/new-tab-dashboard/">
+    <meta property="og:url" content="https://assignment-sets.github.io/new-tab-dashboard/">
     <meta property="og:title" content="New Tab-Dashboard: Local Chrome Extension">
     <meta property="og:description" content="Tasks, reminders, pinned sites, notes, and pixel weather in one local Chrome new tab extension.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="assets/icon-128.png">
+    <meta property="og:image" content="https://assignment-sets.github.io/new-tab-dashboard/assets/social/01-landing.png">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="New Tab-Dashboard landing page and Chrome New Tab preview">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="New Tab-Dashboard: Local Chrome Extension">
+    <meta name="twitter:description" content="Tasks, reminders, pinned sites, notes, and pixel weather in one local Chrome new tab extension.">
+    <meta name="twitter:image" content="https://assignment-sets.github.io/new-tab-dashboard/assets/social/01-landing.png">
+    <meta name="twitter:image:alt" content="New Tab-Dashboard landing page and Chrome New Tab preview">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "New Tab-Dashboard",
+        "description": "Tasks, reminders, pinned sites, notes, and pixel weather in one local Chrome new tab extension.",
+        "url": "https://assignment-sets.github.io/new-tab-dashboard/",
+        "downloadUrl": "https://github.com/assignment-sets/new-tab-dashboard/archive/refs/heads/main.zip",
+        "codeRepository": "https://github.com/assignment-sets/new-tab-dashboard",
+        "softwareVersion": "1.1.0",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome, Chromium",
+        "license": "https://opensource.org/licenses/MIT",
+        "image": "https://assignment-sets.github.io/new-tab-dashboard/assets/social/01-landing.png",
+        "author": {
+          "@type": "Person",
+          "name": "Gourab Mondal",
+          "url": "https://github.com/assignment-sets"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
     <link rel="icon" href="assets/icon-32.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="assets/icon-128.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="styles.css">
+    <script type="module" src="site.js"></script>
     <script type="module" src="app.js"></script>
   </head>
-  <body>
+  <body id="page-top">
     <a class="skip-link" href="#main-content">Skip to content</a>
 
     <header class="site-nav" id="site-header">
@@ -34,7 +74,7 @@
         </nav>
 
         <div class="nav-actions">
-          <a class="nav-text-link" href="https://github.com/assignment-sets/new-tab-dashboard" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="nav-text-link" aria-label="GitHub" href="https://github.com/assignment-sets/new-tab-dashboard" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6a4.7 4.7 0 0 1 1.3-3.2c-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.4 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 3 .1 3.3a4.7 4.7 0 0 1 1.3 3.2c0 4.7-2.8 5.7-5.5 6 .5.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5"/></svg></a>
           <a class="btn btn-primary btn-sm" href="https://github.com/assignment-sets/new-tab-dashboard/archive/refs/heads/main.zip" data-download-link>Download</a>
         </div>
 
@@ -61,24 +101,15 @@
     <main id="main-content">
       <section id="top" class="hero">
         <div class="container hero-header hero-enter">
-          <p class="version-pill">v1.1.0 · Manifest V3 · MIT</p>
-          <h1>A quiet, local New Tab-Dashboard.</h1>
-          <p class="hero-subtitle">Tasks, reminders, pinned sites, notes, and pixel weather in one local Chrome tab.</p>
+          <h1>A better place<span class="sun" aria-hidden="true"></span><br>to <em>start your day.</em></h1>
+          <p class="hero-subtitle">Your tasks, notes, reminders, and favorite sites, together in a new tab that keeps your data on your device.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://github.com/assignment-sets/new-tab-dashboard/archive/refs/heads/main.zip" data-download-link>Download .zip</a>
-            <a class="btn btn-secondary" href="#install">How to install</a>
+            <a class="btn btn-secondary" href="#install">How to install ↘</a>
           </div>
         </div>
 
-        <div class="container stage-shell">
-          <div class="stage-controls">
-            <div class="segmented" role="tablist" aria-label="Extension surface view">
-              <span class="segmented-thumb" aria-hidden="true"></span>
-              <button type="button" role="tab" id="stage-tab-newtab" aria-selected="true" aria-controls="stage-panel-newtab" data-stage-tab="newtab">New Tab</button>
-              <button type="button" role="tab" id="stage-tab-popup" aria-selected="false" aria-controls="stage-panel-popup" tabindex="-1" data-stage-tab="popup">Toolbar Popup</button>
-            </div>
-          </div>
-
+        <div class="container stage-shell" id="demo">
           <div class="browser-stage">
             <div class="browser-chrome">
               <div class="browser-dots" aria-hidden="true">
@@ -89,6 +120,13 @@
               <div class="browser-tab">
                 <img src="assets/icon-32.png" alt="" width="16" height="16">
                 <span id="browser-tab-label">New Tab</span>
+              </div>
+              <div class="stage-controls">
+                <div class="segmented" role="tablist" aria-label="Extension surface view">
+                  <span class="segmented-thumb" aria-hidden="true"></span>
+                  <button type="button" role="tab" id="stage-tab-newtab" aria-selected="true" aria-controls="stage-panel-newtab" data-stage-tab="newtab">New Tab</button>
+                  <button type="button" role="tab" id="stage-tab-popup" aria-selected="false" aria-controls="stage-panel-popup" tabindex="-1" data-stage-tab="popup">Toolbar Popup</button>
+                </div>
               </div>
               <div class="browser-toolbar-bar">
                 <span class="browser-url" id="browser-url-label">chrome://newtab</span>
@@ -189,17 +227,22 @@
               </div>
             </div>
           </div>
+          <div class="metadata">
+            <span>Stored locally</span>
+            <a href="https://github.com/assignment-sets/new-tab-dashboard">Open source ↗</a>
+            <p class="version-pill">v1.1.0 · Manifest V3 · MIT</p>
+          </div>
         </div>
       </section>
 
       <section id="features" class="bento-section">
         <div class="container">
-          <h2>Built for daily tabs.</h2>
+          <h2>One tab. <em>Four essentials.</em></h2>
 
           <div class="bento-grid">
-            <article class="bento-tile bento-wide">
+            <article class="bento-tile bento-wide" id="weather">
               <div class="bento-tile-top">
-                <h3>Clock &amp; pixel weather</h3>
+                <h3>See the day ahead</h3>
                 <button class="btn-inline-toggle" id="bento-weather-pause" type="button" aria-pressed="false">Pause</button>
               </div>
               <div class="bento-visual ext-demo-card">
@@ -215,9 +258,9 @@
               <p class="bento-caption">Live pixel clock, year progress bar, and nine animated Open-Meteo weather icons.</p>
             </article>
 
-            <article class="bento-tile bento-narrow">
+            <article class="bento-tile bento-narrow" id="reminders">
               <div class="bento-tile-top">
-                <h3>Reminders &amp; toolbar popup</h3>
+                <h3>Stay on time</h3>
                 <span class="bento-chip-mono">360px popup</span>
               </div>
               <div class="bento-visual ext-demo-card bento-reminders-card">
@@ -249,9 +292,9 @@
               <p class="bento-caption">Timed alarms with a gentle chime, missed-alert inbox, and 360px toolbar popup.</p>
             </article>
 
-            <article class="bento-tile bento-half">
+            <article class="bento-tile bento-narrow" id="scratchpad">
               <div class="bento-tile-top">
-                <h3>Markdown scratchpad</h3>
+                <h3>Jot it down</h3>
                 <div class="bento-seg" role="group" aria-label="Scratchpad format mode">
                   <button type="button" id="bento-md-raw" aria-pressed="true">Raw</button>
                   <button type="button" id="bento-md-preview" aria-pressed="false">Preview</button>
@@ -267,12 +310,12 @@
                   <span>16,000 char limit</span>
                 </div>
               </div>
-              <p class="bento-caption">Multi-tab notes with debounced autosave and clean Markdown preview.</p>
+              <p class="bento-caption">Write in multiple tabs, preview Markdown, and let your notes save automatically.</p>
             </article>
 
-            <article class="bento-tile bento-half">
+            <article class="bento-tile bento-wide" id="pins">
               <div class="bento-tile-top">
-                <h3>Pinned sites</h3>
+                <h3>Keep favorites close</h3>
                 <span class="bento-kbd-cue"><kbd>Shift</kbd>+<kbd>F10</kbd></span>
               </div>
               <div class="bento-visual ext-demo-card bento-pins-card">
@@ -303,6 +346,18 @@
         </div>
       </section>
 
+      <section class="privacy-band" id="local-storage">
+        <div class="container">
+          <h2>Your tab.<br>Your data.</h2>
+          <div class="principles">
+            <div><h3>Stored locally</h3><p>Tasks, notes, reminders, and pins stay in your Chrome profile.</p></div>
+            <div><h3>No sign-in</h3><p>Open a tab and start working. No account, analytics, or tracking.</p></div>
+            <div><h3>Open source</h3><p>Read the <a href="https://github.com/assignment-sets/new-tab-dashboard">source on GitHub</a> or adapt it under the MIT License.</p></div>
+          </div>
+          <p>Optional weather uses Open-Meteo for city searches and forecasts. Chrome requests icons directly from sites you pin. <a href="privacy.html">Privacy policy ↗</a></p>
+        </div>
+      </section>
+
       <section id="install" class="install-section">
         <div class="container">
           <div class="install-header">
@@ -315,6 +370,7 @@
               <button type="button" role="tab" id="install-tab-zip" aria-selected="true" aria-controls="install-step-zip" data-install-mode="zip">ZIP</button>
               <button type="button" role="tab" id="install-tab-git" aria-selected="false" aria-controls="install-step-git" tabindex="-1" data-install-mode="git">Git</button>
             </div>
+            <div class="agent-install"></div>
           </div>
 
           <ol class="install-list">
@@ -408,7 +464,7 @@
 
       <section id="docs" class="docs-section">
         <div class="container">
-          <h2>Details &amp; privacy.</h2>
+          <h2>Documentation</h2>
 
           <div class="docs-tablist" role="tablist" aria-label="Documentation sections">
             <button type="button" role="tab" id="docs-tab-privacy" aria-selected="true" aria-controls="docs-panel-privacy">Privacy &amp; Permissions</button>
@@ -416,136 +472,167 @@
             <button type="button" role="tab" id="docs-tab-faq" aria-selected="false" aria-controls="docs-panel-faq" tabindex="-1">Updating &amp; FAQ</button>
           </div>
 
-          <div class="docs-panel" id="docs-panel-privacy" role="tabpanel" aria-labelledby="docs-tab-privacy">
-            <div class="table-wrap">
-              <table class="docs-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Permission</th>
-                    <th scope="col">Scope</th>
-                    <th scope="col">Purpose</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Permission"><code>storage</code></td>
-                    <td data-label="Scope">Required</td>
-                    <td data-label="Purpose">Saves tasks, reminders, pinned sites, notes, and weather city in local extension storage.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Permission"><code>alarms</code></td>
-                    <td data-label="Scope">Required</td>
-                    <td data-label="Purpose">Schedules the next pending reminder so timers fire even when no New Tab is open.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Permission"><code>offscreen</code></td>
-                    <td data-label="Scope">Required</td>
-                    <td data-label="Purpose">Plays the local chime audio file when a timed reminder becomes due.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Permission"><code>notifications</code></td>
-                    <td data-label="Scope">Optional</td>
-                    <td data-label="Purpose">Requested only if you opt into desktop alerts; missed reminders otherwise stay in the inbox popover.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Permission"><code>open-meteo.com</code></td>
-                    <td data-label="Scope">Optional host</td>
-                    <td data-label="Purpose">Queried only when searching for a city or refreshing current weather forecasts.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="docs-note">All data stays in your Chrome profile. Clearing cache or history keeps it; uninstalling removes it.</p>
-          </div>
-
-          <div class="docs-panel" id="docs-panel-syntax" role="tabpanel" aria-labelledby="docs-tab-syntax" hidden>
-            <div class="syntax-grid">
-              <div class="docs-subcard">
-                <h3>Keyboard &amp; context menus</h3>
-                <dl class="spec-list">
-                  <div>
-                    <dt><kbd>Right-click</kbd></dt>
-                    <dd>Open context menu on pinned sites or note tabs</dd>
-                  </div>
-                  <div>
-                    <dt><kbd>Shift</kbd>+<kbd>F10</kbd></dt>
-                    <dd>Open context menu from keyboard focus</dd>
-                  </div>
-                  <div>
-                    <dt><kbd>ContextMenu</kbd></dt>
-                    <dd>Open context menu using dedicated menu key</dd>
-                  </div>
-                  <div>
-                    <dt><kbd>ArrowLeft</kbd> / <kbd>ArrowRight</kbd></dt>
-                    <dd>Cycle between mode, status, and note tabs</dd>
-                  </div>
-                  <div>
-                    <dt><kbd>Home</kbd> / <kbd>End</kbd></dt>
-                    <dd>Jump to the first or last tab in a tablist</dd>
-                  </div>
-                  <div>
-                    <dt>Double-click tab</dt>
-                    <dd>Rename the selected scratchpad note</dd>
-                  </div>
-                  <div>
-                    <dt><kbd>Esc</kbd></dt>
-                    <dd>Close open dialogs, menus, or reminder popovers</dd>
-                  </div>
-                </dl>
+          <div class="docs-panels">
+            <div class="docs-panel" id="docs-panel-privacy" role="tabpanel" aria-labelledby="docs-tab-privacy">
+              <div class="table-wrap">
+                <table class="docs-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Permission</th>
+                      <th scope="col">Scope</th>
+                      <th scope="col">Purpose</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="Permission"><code>storage</code></td>
+                      <td data-label="Scope">Required</td>
+                      <td data-label="Purpose">Saves tasks, reminders, pinned sites, notes, and weather city in local extension storage.</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Permission"><code>alarms</code></td>
+                      <td data-label="Scope">Required</td>
+                      <td data-label="Purpose">Schedules the next pending reminder so timers fire even when no New Tab is open.</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Permission"><code>offscreen</code></td>
+                      <td data-label="Scope">Required</td>
+                      <td data-label="Purpose">Plays the local chime audio file when a timed reminder becomes due.</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Permission"><code>notifications</code></td>
+                      <td data-label="Scope">Optional</td>
+                      <td data-label="Purpose">Requested only if you opt into desktop alerts; missed reminders otherwise stay in the inbox popover.</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Permission"><code>open-meteo.com</code></td>
+                      <td data-label="Scope">Optional host</td>
+                      <td data-label="Purpose">Queried only when searching for a city or refreshing current weather forecasts.</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
-
-              <div class="docs-subcard">
-                <h3>Scratchpad syntax &amp; limits</h3>
-                <dl class="spec-list">
-                  <div>
-                    <dt><code>#</code> to <code>###</code></dt>
-                    <dd>Section headings rendered in preview mode</dd>
-                  </div>
-                  <div>
-                    <dt><code>-</code>, <code>*</code>, <code>+</code></dt>
-                    <dd>Unordered bullet list items</dd>
-                  </div>
-                  <div>
-                    <dt><code>**bold**</code></dt>
-                    <dd>Strong emphasis span inline</dd>
-                  </div>
-                  <div>
-                    <dt><code>`code`</code></dt>
-                    <dd>Monospace inline code span</dd>
-                  </div>
-                  <div>
-                    <dt><code>&lt;html&gt;</code></dt>
-                    <dd>Kept as literal text, never interpreted as markup</dd>
-                  </div>
-                </dl>
-                <ul class="limits-row" aria-label="Storage and validation limits">
-                  <li><strong>240</strong> chars/task</li>
-                  <li><strong>60</strong> chars/note title</li>
-                  <li><strong>16,000</strong> chars/note</li>
-                  <li><strong>30s</strong> min reminder</li>
-                </ul>
+              <div class="docs-notes">
+                <section>
+                  <h3>What leaves your device?</h3>
+                  <p>City searches and forecasts go to Open-Meteo. When you pin a site, Chrome requests its icon directly from that site.</p>
+                </section>
+                <section>
+                  <h3>What happens to your data?</h3>
+                  <p>Clearing history or cache keeps your saved items. Uninstalling the extension or deleting your Chrome profile removes them. <a href="privacy.html">Privacy policy ↗</a></p>
+                </section>
               </div>
             </div>
-          </div>
 
-          <div class="docs-panel" id="docs-panel-faq" role="tabpanel" aria-labelledby="docs-tab-faq" hidden>
-            <div class="faq-list">
-              <details class="faq-item">
-                <summary>How do I update without losing my data?</summary>
-                <p>Download the latest archive or run <code>git pull</code>, replace the files in your unpacked directory, and click <strong>Reload</strong> on <code>chrome://extensions</code>. All tasks, notes, pins, and weather settings stay intact in Chrome profile storage.</p>
-              </details>
-              <details class="faq-item">
-                <summary>Why isn't it on the Chrome Web Store?</summary>
-                <p>Distributing unpacked source keeps the extension simple to inspect, modify, and run locally without store packaging or external tracking.</p>
-              </details>
-              <details class="faq-item">
-                <summary>What if another extension controls my New Tab page?</summary>
-                <p>Chrome allows one active New Tab override per profile. Disable the conflicting extension on <code>chrome://extensions</code>, or select <strong>Keep it</strong> when Chrome prompts on your first new tab.</p>
-              </details>
-              <details class="faq-item">
-                <summary>How do I run tests locally?</summary>
-                <p>Install Node.js 20 or later, open the repository root in a terminal, and run <code>npm test</code>. The project uses native ES modules with zero build step and zero runtime dependencies.</p>
-              </details>
+            <div class="docs-panel" id="docs-panel-syntax" role="tabpanel" aria-labelledby="docs-tab-syntax" inert>
+              <div class="syntax-grid">
+                <div class="docs-subcard">
+                  <h3>Keyboard &amp; context menus</h3>
+                  <dl class="spec-list">
+                    <div>
+                      <dt><kbd>Right-click</kbd></dt>
+                      <dd>Open context menu on pinned sites or note tabs</dd>
+                    </div>
+                    <div>
+                      <dt><kbd>Shift</kbd>+<kbd>F10</kbd></dt>
+                      <dd>Open context menu from keyboard focus</dd>
+                    </div>
+                    <div>
+                      <dt><kbd>ContextMenu</kbd></dt>
+                      <dd>Open context menu using dedicated menu key</dd>
+                    </div>
+                    <div>
+                      <dt><kbd>ArrowLeft</kbd> / <kbd>ArrowRight</kbd></dt>
+                      <dd>Cycle between mode, status, and note tabs</dd>
+                    </div>
+                    <div>
+                      <dt><kbd>Home</kbd> / <kbd>End</kbd></dt>
+                      <dd>Jump to the first or last tab in a tablist</dd>
+                    </div>
+                    <div>
+                      <dt>Double-click tab</dt>
+                      <dd>Rename the selected scratchpad note</dd>
+                    </div>
+                    <div>
+                      <dt><kbd>Esc</kbd></dt>
+                      <dd>Close open dialogs, menus, or reminder popovers</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div class="docs-subcard" id="markdown">
+                  <h3>Scratchpad syntax &amp; limits</h3>
+                  <dl class="spec-list">
+                    <div>
+                      <dt><code>#</code> to <code>###</code></dt>
+                      <dd>Section headings rendered in preview mode</dd>
+                    </div>
+                    <div>
+                      <dt><code>-</code>, <code>*</code>, <code>+</code></dt>
+                      <dd>Unordered bullet list items</dd>
+                    </div>
+                    <div>
+                      <dt><code>**bold**</code></dt>
+                      <dd>Strong emphasis span inline</dd>
+                    </div>
+                    <div>
+                      <dt><code>`code`</code></dt>
+                      <dd>Monospace inline code span</dd>
+                    </div>
+                    <div>
+                      <dt><code>&lt;html&gt;</code></dt>
+                      <dd>Kept as literal text, never interpreted as markup</dd>
+                    </div>
+                  </dl>
+                  <ul class="limits-row" aria-label="Storage and validation limits">
+                    <li><strong>240</strong> chars/task</li>
+                    <li><strong>60</strong> chars/note title</li>
+                    <li><strong>16,000</strong> chars/note</li>
+                    <li><strong>30s</strong> min reminder</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="docs-panel" id="docs-panel-faq" role="tabpanel" aria-labelledby="docs-tab-faq" inert>
+              <section class="update-guide">
+                <h3>Update in three steps</h3>
+                <ol>
+                  <li>Download the <a href="https://github.com/assignment-sets/new-tab-dashboard/archive/refs/heads/main.zip" data-download-link>latest ZIP</a> or run <code>git pull</code> in your clone.</li>
+                  <li>If you downloaded the ZIP, unpack it and replace the files in the existing <code>extension/</code> folder.</li>
+                  <li>Open <code>chrome://extensions</code>, click <strong>Reload</strong> on New Tab-Dashboard, then open a new tab.</li>
+                </ol>
+              </section>
+              <div class="faq-list">
+                <details class="faq-item">
+                  <summary>Will I lose my data when updating?</summary>
+                  <p>Reloading the same unpacked extension keeps your tasks, reminders, notes, pins, and weather settings. Leave the extension installed while you update. Removing it deletes its local data.</p>
+                </details>
+                <details class="faq-item">
+                  <summary>Why am I missing desktop notifications?</summary>
+                  <p>Open Reminders and select <strong>Enable desktop notifications</strong> if the bell control appears. Allow the permission request and check that your system allows notifications from Chrome.</p>
+                </details>
+                <details class="faq-item">
+                  <summary>Can I use the dashboard offline?</summary>
+                  <p>You can work with tasks, notes, and saved shortcuts offline. Weather updates and fetching new site icons need an internet connection.</p>
+                </details>
+                <details class="faq-item">
+                  <summary>Can I sync tasks across devices?</summary>
+                  <p>No. Each Chrome profile stores its own tasks locally, even when you sign in to Chrome on another device.</p>
+                </details>
+                <details class="faq-item">
+                  <summary>Why isn't it on the Chrome Web Store?</summary>
+                  <p>Distributing unpacked source keeps the extension simple to inspect, modify, and run locally without store packaging or external tracking.</p>
+                </details>
+                <details class="faq-item">
+                  <summary>What if another extension controls my New Tab page?</summary>
+                  <p>Chrome allows one active New Tab override per profile. Disable the conflicting extension on <code>chrome://extensions</code>, or select <strong>Keep it</strong> when Chrome prompts on your first new tab.</p>
+                </details>
+                <details class="faq-item">
+                  <summary>How do I run tests locally?</summary>
+                  <p>Install Node.js 20 or later, open the repository root in a terminal, and run <code>npm test</code>. The project uses native ES modules with zero build step and zero runtime dependencies.</p>
+                </details>
+              </div>
             </div>
           </div>
         </div>
@@ -553,15 +640,67 @@
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
-        <div class="footer-brand">
-          <img src="assets/icon-32.png" srcset="assets/icon-32.png 1x, assets/icon-128.png 4x" alt="" width="20" height="20">
-          <span>New Tab-Dashboard v1.1.0 · MIT License</span>
+      <div class="container">
+        <div class="closing">
+          <h2>Make your next tab<br>your own.</h2>
+          <div class="closing-actions">
+            <a class="btn btn-primary" href="https://github.com/assignment-sets/new-tab-dashboard/archive/refs/heads/main.zip" data-download-link>Download .zip</a>
+            <div class="agent-install"></div>
+          </div>
         </div>
-        <div class="footer-links">
-          <a href="https://github.com/assignment-sets/new-tab-dashboard" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://github.com/assignment-sets/new-tab-dashboard/issues" target="_blank" rel="noopener noreferrer">Issues</a>
-          <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Weather by Open-Meteo</a>
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <a class="brand-link" href="#top">
+              <img src="assets/icon-32.png" srcset="assets/icon-32.png 1x, assets/icon-128.png 4x" alt="" width="24" height="24">
+              <span>New Tab-Dashboard</span>
+            </a>
+            <p class="footer-tagline">A quiet, local Chrome New Tab extension for tasks, reminders, notes, and pixel weather.</p>
+          </div>
+
+          <nav class="footer-col" aria-label="Product">
+            <h2 class="footer-col-heading">Product</h2>
+            <ul class="footer-col-list">
+              <li><a href="#features">Features</a></li>
+              <li><a href="#install">Install</a></li>
+              <li><a href="#docs">Docs</a></li>
+              <li><a href="https://github.com/assignment-sets/new-tab-dashboard/archive/refs/heads/main.zip" data-download-link>Download .zip</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-label="Resources">
+            <h2 class="footer-col-heading">Resources</h2>
+            <ul class="footer-col-list">
+              <li><a href="https://github.com/assignment-sets/new-tab-dashboard" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a href="https://github.com/assignment-sets/new-tab-dashboard/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
+              <li><a href="llms.txt">llms.txt</a></li>
+              <li><a href="llms-full.txt">llms-full.txt</a></li>
+              <li><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Weather by Open-Meteo</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-label="Information">
+            <h2 class="footer-col-heading">Information</h2>
+            <ul class="footer-col-list">
+              <li><a href="about.html">About</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-label="Legal">
+            <h2 class="footer-col-heading">Legal</h2>
+            <ul class="footer-col-list">
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="cookies.html">Cookie Policy</a></li>
+              <li><a href="terms.html">Terms &amp; License</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="wordmark" aria-hidden="true">New Tab-Dashboard</div>
+        <div class="footer-bottom">
+          <span>New Tab-Dashboard v1.1.0 · MIT License</span>
+          <span>Made by <a href="https://github.com/assignment-sets">Gourab Mondal</a></span>
+          <a href="#page-top">Back to top ↑</a>
         </div>
       </div>
     </footer>

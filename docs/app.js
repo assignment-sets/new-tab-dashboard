@@ -495,43 +495,6 @@ function createPixelSvg(name) {
   return svg;
 }
 
-// 1. Sticky Header & Mobile Drawer
-function initNavigation() {
-  const header = document.querySelector('#site-header');
-  const toggle = document.querySelector('#mobile-menu-toggle');
-  const mobileMenu = document.querySelector('#mobile-menu');
-
-  const syncScrollHairline = () => {
-    header.classList.toggle('is-scrolled', window.scrollY > 4);
-  };
-  syncScrollHairline();
-  window.addEventListener('scroll', syncScrollHairline, { passive: true });
-
-  const setMenuOpen = (open) => {
-    toggle.setAttribute('aria-expanded', String(open));
-    mobileMenu.hidden = !open;
-  };
-
-  toggle.addEventListener('click', () => {
-    setMenuOpen(toggle.getAttribute('aria-expanded') !== 'true');
-  });
-
-  mobileMenu.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => setMenuOpen(false));
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !mobileMenu.hidden) {
-      setMenuOpen(false);
-      toggle.focus();
-    }
-  });
-
-  window.matchMedia('(min-width: 768px)').addEventListener('change', (event) => {
-    if (event.matches && !mobileMenu.hidden) setMenuOpen(false);
-  });
-}
-
 // Generic keyboard-accessible tablist helper
 function initTablist(tablistEl, onSelect, { focusOnSelect = true } = {}) {
   const tabs = [...tablistEl.querySelectorAll('[role="tab"]')];
@@ -552,8 +515,9 @@ function initTablist(tablistEl, onSelect, { focusOnSelect = true } = {}) {
     tab.addEventListener('click', () => activate(index, false));
     tab.addEventListener('keydown', (event) => {
       let next;
-      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-      else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+      const vertical = tablistEl.getAttribute('aria-orientation') === 'vertical';
+      if (event.key === (vertical ? 'ArrowDown' : 'ArrowRight')) next = (index + 1) % tabs.length;
+      else if (event.key === (vertical ? 'ArrowUp' : 'ArrowLeft')) next = (index - 1 + tabs.length) % tabs.length;
       else if (event.key === 'Home') next = 0;
       else if (event.key === 'End') next = tabs.length - 1;
       if (next === undefined) return;
@@ -1637,55 +1601,20 @@ function initInstallSection() {
   const tablist = document.querySelector('.install-header [role="tablist"]');
   const zipPanel = document.querySelector('#install-step-zip');
   const gitPanel = document.querySelector('#install-step-git');
-  const copyStatus = document.querySelector('#copy-status');
-
   initTablist(tablist, (index) => {
     const isGit = index === 1;
     zipPanel.hidden = isGit;
     gitPanel.hidden = !isGit;
-  });
-
-  async function copyText(text) {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text);
-      return;
-    }
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.append(ta);
-    ta.select();
-    document.execCommand('copy');
-    ta.remove();
-  }
-
-  document.querySelectorAll('[data-copy-text]').forEach((btn) => {
-    let timer = null;
-    btn.addEventListener('click', async () => {
-      const value = btn.dataset.copyText;
-      const label = btn.querySelector('.copy-label') ?? btn;
-      try {
-        await copyText(value);
-        label.textContent = 'Copied';
-        btn.classList.add('is-copied');
-        copyStatus.textContent = `Copied ${value} to clipboard.`;
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-          label.textContent = 'Copy';
-          btn.classList.remove('is-copied');
-        }, 2000);
-      } catch {
-        copyStatus.textContent = 'Copy unavailable in this browser.';
-      }
-    });
   });
 }
 
 // 10. Docs Tabbed Reference
 function initDocsTabs() {
   const tablist = document.querySelector('.docs-tablist');
+  const desktop = matchMedia('(min-width: 861px)');
+  const orient = () => tablist.setAttribute('aria-orientation', desktop.matches ? 'vertical' : 'horizontal');
+  desktop.addEventListener('change', orient);
+  orient();
   const panels = [
     document.querySelector('#docs-panel-privacy'),
     document.querySelector('#docs-panel-syntax'),
@@ -1694,13 +1623,13 @@ function initDocsTabs() {
 
   initTablist(tablist, (index) => {
     panels.forEach((panel, i) => {
-      panel.hidden = i !== index;
+      // Inactive panels still size the shared grid row, keeping the sidebar and footer stable.
+      panel.inert = i !== index;
     });
   });
 }
 
 // Boot all modules
-initNavigation();
 initClockAndYear();
 initWeather();
 initWorkspaces();
