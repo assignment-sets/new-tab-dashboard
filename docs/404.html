@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; base-uri 'self'; form-action 'self';">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#f8f7f2">
+    <meta name="robots" content="noindex">
+    <title>404 · Page not found — New Tab-Dashboard</title>
+    <link rel="icon" href="/new-tab-dashboard/assets/icon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/new-tab-dashboard/assets/icon-128.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="/new-tab-dashboard/styles.css">
+    <link rel="stylesheet" href="/new-tab-dashboard/404.css">
+    <script type="module" src="/new-tab-dashboard/site.js"></script>
+  </head>
+  <body class="missing-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-nav" id="site-header">
+      <div class="container nav-inner">
+        <a class="brand-link" href="/new-tab-dashboard/index.html">
+          <img src="/new-tab-dashboard/assets/icon-128.png" alt="" width="24" height="24">
+          <span>New Tab-Dashboard</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/new-tab-dashboard/index.html#features">Features</a>
+          <a href="/new-tab-dashboard/index.html#install">Install</a>
+          <a href="/new-tab-dashboard/index.html#docs">Docs</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="nav-text-link" aria-label="GitHub" href="https://github.com/assignment-sets/new-tab-dashboard" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6a4.7 4.7 0 0 1 1.3-3.2c-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.4 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 3 .1 3.3a4.7 4.7 0 0 1 1.3 3.2c0 4.7-2.8 5.7-5.5 6 .5.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5"/></svg></a>
+          <a class="btn btn-primary btn-sm" href="https://github.com/assignment-sets/new-tab-dashboard/archive/refs/heads/main.zip" data-download-link>Download</a>
+        </div>
+
+        <button class="nav-toggle" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path class="menu-line-top" d="M3 6h14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+            <path class="menu-line-mid" d="M3 10h14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+            <path class="menu-line-bot" d="M3 14h14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <nav class="container mobile-menu-inner" aria-label="Mobile primary">
+          <a href="/new-tab-dashboard/index.html#features">Features</a>
+          <a href="/new-tab-dashboard/index.html#install">Install</a>
+          <a href="/new-tab-dashboard/index.html#docs">Docs</a>
+          <a href="https://github.com/assignment-sets/new-tab-dashboard" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn btn-primary" href="https://github.com/assignment-sets/new-tab-dashboard/archive/refs/heads/main.zip" data-download-link>Download .zip</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="missing-content container">
+      <div class="lost-sky" aria-hidden="true">
+        <svg viewBox="0 0 180 74" shape-rendering="crispEdges">
+          <defs>
+            <path id="four" d="M0 0h10v25h15V0h10v50H25V35H0Z"/>
+            <path id="zero" fill-rule="evenodd" d="M10 0h20v5h5v5h5v30h-5v5h-5v5H10v-5H5v-5H0V10h5V5h5ZM12 9v4H8v24h4v4h16v-4h4V13h-4V9Z"/>
+            <g id="digits">
+              <use href="#four" x="25"/>
+              <use href="#zero" x="70"/>
+              <use href="#four" x="120"/>
+            </g>
+            <path id="spark" d="M3 0h2v3h3v2H5v3H3V5H0V3h3Z"/>
+          </defs>
+          <use href="#digits" y="16" fill="#dce4ff"/>
+          <use href="#digits" y="14" fill="#163db7"/>
+          <use href="#digits" y="10" fill="#315bff"/>
+          <g fill="#315bff">
+            <use href="#spark" x="7" y="28"/>
+            <use href="#spark" x="162" y="40"/>
+            <path d="M62 4h2v2h-2zM113 64h2v2h-2zM176 35h2v2h-2z"/>
+          </g>
+          <use href="#spark" x="65" y="61" fill="#ffaf23"/>
+        </svg>
+        <img class="lost-sun" src="/new-tab-dashboard/assets/sun.svg" alt="">
+        <img class="cloud-left" src="/new-tab-dashboard/assets/cloud.svg" alt="">
+        <img class="cloud-right" src="/new-tab-dashboard/assets/cloud.svg" alt="">
+      </div>
+      <h1><span class="visually-hidden">404 — Page not found. </span>This tab got lost.</h1>
+      <p>We couldn’t find that page. The link may be outdated or the address may have a typo.</p>
+      <div class="missing-actions">
+        <a class="btn home-link" href="/new-tab-dashboard/">
+          <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 10H3m6-6-6 6 6 6"/>
+          </svg>
+          Back to home
+        </a>
+        <a class="btn btn-secondary" href="/new-tab-dashboard/index.html#docs">View docs <span aria-hidden="true">↗</span></a>
+      </div>
+    </main>
+  </body>
+</html>
